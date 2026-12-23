@@ -3,16 +3,18 @@
 @section('title', 'تسجيل الدخول')
 
 @php
-    use App\Enums\Role;
-
-    $roleValue = old('role', 'student');
-    $roleEnum = Role::tryFrom($roleValue) ?? Role::Student;
-
+    // أدوار تسجيل الدخول: لكل دور اسمه الظاهر وحقل المعرّف الخاص به
     $roleTabs = [
         'student' => ['label' => 'طالب', 'icon' => 'i-cap', 'field' => 'الرقم الجامعي', 'placeholder' => 'مثال: 20261001'],
         'doctor' => ['label' => 'دكتور', 'icon' => 'i-book', 'field' => 'الرقم الوظيفي', 'placeholder' => 'مثال: 1001'],
         'admin' => ['label' => 'مشرف', 'icon' => 'i-shield', 'field' => 'اسم المستخدم', 'placeholder' => 'مثال: admin'],
     ];
+
+    // الدور المختار حالياً (افتراضياً: طالب) مع التأكد من أنه دور صالح
+    $roleValue = old('role', 'student');
+    if (! array_key_exists($roleValue, $roleTabs)) {
+        $roleValue = 'student';
+    }
 
     // شاشة البداية التمهيدية تظهر عند فتح الصفحة، ولا تظهر عند العودة بسبب خطأ في تسجيل الدخول
     $showSplash = ! $errors->any() && ! old('identifier');
@@ -196,13 +198,13 @@
 
                 <form method="POST" action="{{ route('login.attempt') }}" data-login-form novalidate>
                     @csrf
-                    <input type="hidden" name="role" value="{{ $roleEnum->value }}" data-role-input>
+                    <input type="hidden" name="role" value="{{ $roleValue }}" data-role-input>
 
                     {{-- تبويبات الأدوار --}}
                     <div class="role-tabs" role="tablist" aria-label="اختيار الدور">
                         @foreach ($roleTabs as $value => $tab)
-                            <button type="button" class="role-tab {{ $roleEnum->value === $value ? 'active' : '' }}"
-                                role="tab" aria-selected="{{ $roleEnum->value === $value ? 'true' : 'false' }}"
+                            <button type="button" class="role-tab {{ $roleValue === $value ? 'active' : '' }}"
+                                role="tab" aria-selected="{{ $roleValue === $value ? 'true' : 'false' }}"
                                 data-role-tab data-role="{{ $value }}"
                                 data-label="{{ $tab['field'] }}" data-placeholder="{{ $tab['placeholder'] }}">
                                 <svg class="ic"><use href="#{{ $tab['icon'] }}"/></svg>{{ $tab['label'] }}
@@ -213,10 +215,10 @@
                     {{-- حقل المعرّف (يتغير عنوانه حسب الدور) --}}
                     <div class="form-grid">
                         <div class="form-group">
-                            <label for="identifier" class="field-label" data-identifier-label>{{ $roleEnum->identifierLabel() }} <span class="req">*</span></label>
+                            <label for="identifier" class="field-label" data-identifier-label>{{ $roleTabs[$roleValue]['field'] }} <span class="req">*</span></label>
                             <input type="text" id="identifier" name="identifier" value="{{ old('identifier') }}"
-                                class="input" placeholder="{{ $roleTabs[$roleEnum->value]['placeholder'] }}"
-                                data-identifier-input inputmode="{{ $roleEnum->value === 'admin' ? 'text' : 'numeric' }}"
+                                class="input" placeholder="{{ $roleTabs[$roleValue]['placeholder'] }}"
+                                data-identifier-input inputmode="{{ $roleValue === 'admin' ? 'text' : 'numeric' }}"
                                 autocomplete="username" required autofocus>
                             @error('identifier')
                                 <p class="form-error">{{ $message }}</p>

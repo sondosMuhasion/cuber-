@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('parent')
 
 @section('title', 'الرئيسية')
 
