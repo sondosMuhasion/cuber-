@@ -1,7 +1,7 @@
 @extends('layouts.guest')
 
 @section('title', 'تسجيل الدخول')
-
+{{--
 @php
     // أدوار تسجيل الدخول: لكل دور اسمه الظاهر وحقل المعرّف الخاص به
     $roleTabs = [
@@ -18,7 +18,7 @@
 
     // شاشة البداية التمهيدية تظهر عند فتح الصفحة، ولا تظهر عند العودة بسبب خطأ في تسجيل الدخول
     $showSplash = ! $errors->any() && ! old('identifier');
-@endphp
+@endphp --}}
 
 @section('html-class', $showSplash ? 'splash-on' : '')
 
@@ -261,11 +261,11 @@
                     <h3><svg class="ic"><use href="#i-info"/></svg> حسابات تجريبية للتجربة</h3>
                     <div class="demo-grid">
                         <div class="demo-item">
-                            <span><b>طالب</b> · سندس محمود</span>
+                            <span><b>طالب</b> · سندس محمود جميل محيسن</span>
                             <span><code>20261001</code> / <code>password</code></span>
                         </div>
                         <div class="demo-item">
-                            <span><b>دكتور</b> · د. محمد أحمد</span>
+                            <span><b>دكتور</b> ·د.محمد مشتهى</span>
                             <span><code>1001</code> / <code>password</code></span>
                         </div>
                         <div class="demo-item">

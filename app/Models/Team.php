@@ -6,6 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Team extends Model
 {
+    protected $fillable = [
+        'name',
+        'description',
+        'owner_id',
+    ];
     public function tasks()
     {
         return $this->hasMany(Task::class);

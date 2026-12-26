@@ -6,7 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class PublicFile extends Model
 {
-     public function team()
+    protected $fillable = [
+        'team_id',
+        'file_path',
+        'description',
+    ];
+    public function team()
     {
         return $this->belongsTo(Team::class);
     }

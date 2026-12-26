@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
+    protected $fillable = [
+        'team_id',
+        'title',
+        'description',
+        'due_date',
+        'status',
+    ];
     public function submissions()
     {
         return $this->hasMany(Submission::class);
@@ -16,5 +23,10 @@ class Task extends Model
     {
         return $this->hasMany(TaskComment::class);
     }
+    public function team()
+    {
+        return $this->belongsTo(Team::class);
+    }
+    
 
 }

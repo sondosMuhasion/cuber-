@@ -22,7 +22,7 @@ class UserFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition(): array
+    public function user(): array
     {
         return [
             'name' => fake()->name(),
@@ -31,6 +31,21 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+    public function doctor(): static
+    {
+        return $this->state(fn () => [
+            'role' => Role::Doctor,
+            'identifier' => (string) fake()->unique()->numerify('10##'),
+            'department' => 'هندسة الحاسوب',
+        ]);
+    }
+     public function admin(): static
+    {
+        return $this->state(fn () => [
+            'role' => Role::Admin,
+            'identifier' => 'admin'.fake()->unique()->numerify('##'),
+        ]);
     }
 
     /**

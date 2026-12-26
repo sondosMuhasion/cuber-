@@ -12,3 +12,6 @@ Route::get('/', function () {
 Route::post('/login', function () {
     return back()->withInput(request()->only('role', 'identifier'))->with('error', 'تسجيل الدخول غير مفعّل بعد.');
 })->name('login.attempt');
+Route::prefix('إنجاز')->group(function () {
+Route
+});
